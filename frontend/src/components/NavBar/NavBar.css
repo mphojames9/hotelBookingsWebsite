@@ -98,10 +98,14 @@
 .nv-d-cta{margin-top:18px;border:2px solid #231f20;background:#b8955f;color:#231f20;font:700 17px var(--font-body);padding:15px;border-radius:14px;cursor:pointer}
 
 @media (max-width:1060px){.nv-mega-in{grid-template-columns:1fr 1fr}.nv-feat{display:none}}
-@media (max-width:900px){
+@media (max-width:1180px){
   .nv-util,.nv-menu,.nv-acct,.nv-iconbtn{display:none}
   .nv-burger{display:flex}
   .nv-bar{height:64px;padding:0 16px;gap:12px}
   .nv-brand img,.nv.scrolled .nv-brand img{height:32px}
   .nv-stay span{display:none}.nv-stay{padding:10px 12px}
 }
+
+/* labels never wrap onto two lines */
+.nv-item>button,.nv-link,.nv-stay{white-space:nowrap}
+@media (min-width:1181px) and (max-width:1320px){.nv-bar{gap:14px}.nv-item>button,.nv-link{padding:10px 10px}}

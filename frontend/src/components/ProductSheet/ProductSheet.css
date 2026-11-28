@@ -403,3 +403,9 @@
 .ps-expand{ position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--ink); box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .2s var(--spring); }
 .ps-expand:hover{ transform: scale(1.1); }
 .ps-expand svg{ width: 18px; height: 18px; }
+
+/* on phones the close button sits over the photo, so the expand button moves to the opposite corner */
+@media (max-width: 760px){
+    .ps-expand{ top: auto; bottom: 10px; right: 10px; }
+    .ps-count{ bottom: 12px; }
+}

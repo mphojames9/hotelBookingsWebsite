@@ -164,4 +164,9 @@
   .ed-faq button{ font-size: 16px; padding: 20px 2px; }
   .ed-faq-body p{ padding-right: 8px; font-size: 19px; }
 }
+@media (max-width: 520px){
+  .ed-news input{ flex: 1 1 100%; border-right: 1px solid var(--ed-line); }
+  .ed-news.dark input{ border-right-color: rgba(255,255,255,.28); }
+  .ed-news .ed-btn{ flex: 1 1 100%; }
+}
 @media (prefers-reduced-motion: reduce){ .ed-hero > img, .ed-car img{ animation: none; } .ed-card, .ed-card-img img, .ed-row-img img{ transition: none; } }

@@ -174,3 +174,10 @@ export const amenityText = ({ label = '', value = '' }) => {
 export const ExpandIcon = P('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
 export const ArrowLeftIcon = P('M20 12H4M10 6l-6 6 6 6');
 export const ImagesIcon = P('M3 5h14v12H3zM7 21h14V9M3 14l4-4 4 4 3-3 3 3');
+
+/* social brand marks (filled, so they stay sharp at any size) */
+const brand = (d) => (props) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}><path d={d} /></svg>;
+export const FacebookIcon = brand('M13.5 21v-7.6h2.6l.4-3H13.5V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z');
+export const XIcon = brand('M17.6 3h3.1l-6.8 7.7L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.8L17.6 3Zm-1.1 16.2h1.7L7.6 4.7H5.8l10.7 14.5Z');
+export const LinkedInIcon = brand('M5.4 8.9H2.3V21h3.1V8.9ZM3.9 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM21.7 14.2c0-3.3-1.8-5.5-4.6-5.5-1.4 0-2.5.7-3.1 1.6V8.9h-3V21h3.1v-6.3c0-1.6.8-2.7 2.1-2.7 1.2 0 1.8.9 1.8 2.6V21h3.1l.6-6.8Z');
+export const InstagramIcon = brand('M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z');

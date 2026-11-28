@@ -3,7 +3,7 @@ import './Footer.css';
 import { Link } from 'react-router-dom';
 import { assets } from '../../assets/assets';
 import { Newsletter } from '../Editorial/Editorial';
-import { MailIcon, PhoneIcon, PinIcon } from '../Icons';
+import { FacebookIcon, InstagramIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon, XIcon } from '../Icons';
 import { CONTACT, LOCATIONS } from '../../data/site';
 
 const Footer = () => (
@@ -25,9 +25,10 @@ const Footer = () => (
           <li><MailIcon aria-hidden="true" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
         </ul>
         <div className="ps-footer-social">
-          <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on Facebook"><img src={assets.facebook_icon} alt="" /></a>
-          <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on X"><img src={assets.twitter_icon} alt="" /></a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on LinkedIn"><img src={assets.linkedin_icon} alt="" /></a>
+          <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on Facebook"><FacebookIcon /></a>
+          <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on Instagram"><InstagramIcon /></a>
+          <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on X"><XIcon /></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="PrimeStay on LinkedIn"><LinkedInIcon /></a>
         </div>
       </div>
 
