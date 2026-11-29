@@ -10,6 +10,13 @@ import RoomRow from '../../components/RoomRow/RoomRow';
 import { Carousel, Faq, SectionHead, SiteIcon } from '../../components/Editorial/Editorial';
 import { FAQS, IMG, LOCATIONS } from '../../data/site';
 
+// splits a phrase into words that animate in one after another
+const Words = ({ text, start = 0 }) => text.split(' ').map((word, i, all) => (
+  <React.Fragment key={word + i}>
+    <span className="hx-w" style={{ '--i': start + i }}>{word}</span>{i < all.length - 1 ? ' ' : null}
+  </React.Fragment>
+));
+
 const SLIDES = [
   { src: IMG.heroLiving, alt: 'Junior suite living area' },
   { src: IMG.heroTwin, alt: 'Twin room with a city view' },
@@ -144,8 +151,15 @@ const Home = () => {
     <div className="ps">
       <section className="hx" aria-label="Find your stay">
         <div className="hx-copy">
-          <h1>Stay somewhere <em>you will talk about.</em></h1>
-          <p className="hx-lead">Handpicked rooms, honest prices and instant confirmation. Pick your dates and see exactly what is free.</p>
+          <p className="hx-kicker"><span aria-hidden="true">&#9733;</span> Welcome to PrimeStay</p>
+          <h1 aria-label="Stay somewhere you will talk about.">
+            <span className="hx-top" aria-hidden="true"><Words text="Stay somewhere" /></span>
+            <em aria-hidden="true"><Words text="you will talk about." start={2} /></em>
+          </h1>
+          <p className="hx-lead">
+            <span className="lead-full">Handpicked rooms, honest prices and instant confirmation. Pick your dates and see exactly what is free.</span>
+            <span className="lead-short">Handpicked rooms. Honest prices. Instant confirmation.</span>
+          </p>
           <SearchBar query={query} setQuery={setQuery} onSearch={search} />
           <ul className="hx-proof">
             {overall ? <li><b>{overall.average.toFixed(1)}</b> from {overall.count} {overall.count === 1 ? 'review' : 'reviews'}</li> : <li><b>New</b> be our first review</li>}
@@ -158,6 +172,9 @@ const Home = () => {
           <button type="button" className="hx-side a" aria-label="Show next photo" onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}><img src={sideA.src} alt="" /></button>
           <button type="button" className="hx-side b" aria-label="Show another photo" onClick={() => setSlide((s) => (s + 2) % SLIDES.length)}><img src={sideB.src} alt="" /></button>
           <span className="hx-badge"><b>Instant</b> confirmation</span>
+          <div className="hx-dots" role="tablist" aria-label="Hotel photos">
+            {SLIDES.map((sl, i) => <button key={sl.src} type="button" role="tab" aria-selected={i === slide % SLIDES.length} aria-label={sl.alt} className={i === slide % SLIDES.length ? 'on' : ''} onClick={() => setSlide(i)} />)}
+          </div>
         </div>
       </section>
 
@@ -190,7 +207,7 @@ const Home = () => {
       {rooms.length > 0 && (
         <section className="sec" id="featured" aria-labelledby="feat-h">
           <header className="sec-head"><div><p className="eyebrow">Featured</p><h2 id="feat-h">Guest favourites</h2></div>
-            <button type="button" className="link-btn" onClick={() => viewAll('All')}>View all rooms<ArrowRightIcon aria-hidden="true" /></button></header>
+            <button type="button" className="link-btn" onClick={() => viewAll('All')}><span className="lb-long">View all rooms</span><span className="lb-short">All rooms</span><ArrowRightIcon aria-hidden="true" /></button></header>
           <Row rooms={featured} url={url} ratings={ratings} />
         </section>
       )}
