@@ -2,6 +2,7 @@ import './Site.css';
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { StoreContext } from '../../context/StoreContext';
+import { CountUp } from '../../components/Motion/Motion';
 import { CtaBand, Intro, PageHero, SectionHead, SiteIcon, useDocTitle } from '../../components/Editorial/Editorial';
 import { IMG, LOCATIONS } from '../../data/site';
 
@@ -32,7 +33,7 @@ const About = () => {
 
       <section className="ed-sec">
         <div className="st-stats">
-          {stats.map((s) => <div key={s.label}><strong>{s.n}</strong><span>{s.label}</span></div>)}
+          {stats.map((s) => <div key={s.label}><strong>{typeof s.n === 'number' ? <CountUp to={s.n} /> : (/^\d+(\.\d+)?$/.test(String(s.n)) ? <CountUp to={parseFloat(s.n)} decimals={String(s.n).includes('.') ? 1 : 0} /> : s.n)}</strong><span>{s.label}</span></div>)}
         </div>
       </section>
 

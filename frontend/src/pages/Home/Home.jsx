@@ -5,7 +5,8 @@ import { StoreContext, toISO, addDaysISO } from '../../context/StoreContext';
 import { formatPrice } from '../../utils/format';
 import { openProduct } from '../../components/ProductSheet/ProductSheet';
 import { RatingBadge } from '../../components/Stars/Stars';
-import { ArrowRightIcon, BedIcon, PinIcon } from '../../components/Icons';
+import { ArrowRightIcon, BedIcon, PinIcon, StarIcon } from '../../components/Icons';
+import { CountUp, ScrollMarquee } from '../../components/Motion/Motion';
 import RoomRow from '../../components/RoomRow/RoomRow';
 import { Carousel, Faq, SectionHead, SiteIcon } from '../../components/Editorial/Editorial';
 import { FAQS, IMG, LOCATIONS } from '../../data/site';
@@ -151,7 +152,7 @@ const Home = () => {
     <div className="ps">
       <section className="hx" aria-label="Find your stay">
         <div className="hx-copy">
-          <p className="hx-kicker"><span aria-hidden="true">&#9733;</span> Welcome to PrimeStay</p>
+          <p className="hx-kicker"><StarIcon className="k-star" aria-hidden="true" /><b>Welcome to PrimeStay</b><i className="k-spark" aria-hidden="true" /></p>
           <h1 aria-label="Stay somewhere you will talk about.">
             <span className="hx-top" aria-hidden="true"><Words text="Stay somewhere" /></span>
             <em aria-hidden="true"><Words text="you will talk about." start={2} /></em>
@@ -162,8 +163,8 @@ const Home = () => {
           </p>
           <SearchBar query={query} setQuery={setQuery} onSearch={search} />
           <ul className="hx-proof">
-            {overall ? <li><b>{overall.average.toFixed(1)}</b> from {overall.count} {overall.count === 1 ? 'review' : 'reviews'}</li> : <li><b>New</b> be our first review</li>}
-            <li><b>{rooms.length || '15'}</b> rooms to choose from</li>
+            {overall ? <li><b><CountUp to={overall.average} decimals={1} /></b> from {overall.count} {overall.count === 1 ? 'review' : 'reviews'}</li> : <li><b>New</b> be our first review</li>}
+            <li><b><CountUp to={rooms.length || 15} /></b> rooms to choose from</li>
             <li><b>0</b> booking fees</li>
           </ul>
         </div>
@@ -256,6 +257,8 @@ const Home = () => {
           ? <p className="ps-loading">No rooms match your search.</p>
           : <div className="rr-list">{visible.map((r, i) => <RoomRow key={r._id} room={r} index={i} />)}</div>}
       </section>
+
+      <ScrollMarquee words={['Sandton', 'Sea Point', 'Umhlanga']} />
 
       <section className="sec hm-places" id="hotels" aria-label="Our hotels">
         <SectionHead eyebrow="Three hotels, one standard" title="Find your city" />

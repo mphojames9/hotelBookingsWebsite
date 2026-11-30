@@ -43,8 +43,8 @@
 .ed-btn-line:hover{ background: var(--ink); color: #fff; }
 .ed-btn-light{ background: #fff; border-color: #fff; color: var(--ink); }
 .ed-btn-light:hover{ background: var(--gold); border-color: var(--gold); color: var(--ink); }
-.ed-btn-gold{ background: var(--gold); border-color: var(--gold); color: var(--ink); }
-.ed-btn-gold:hover{ background: #d3b47e; }
+.ed-btn-gold{ background: var(--btn-tan); border-color: var(--btn-tan); color: #fff; }
+.ed-btn-gold:hover{ background: var(--btn-tan-hover); border-color: var(--btn-tan-hover); }
 .ed-btn:focus-visible, .ed-card a:focus-visible{ outline: 3px solid var(--coral); outline-offset: 3px; }
 
 /* ---------- cards: image, tracked title, short rule, serif text, square button ---------- */

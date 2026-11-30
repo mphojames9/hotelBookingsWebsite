@@ -62,7 +62,7 @@
     height: 232px;
     overflow: hidden;
     border: 2px dashed var(--line-strong);
-    border-radius: var(--r-lg);
+    border-radius: 0;
     background: var(--bg);
     cursor: pointer;
     transition: border-color .25s, background-color .25s, transform .35s var(--ease-spring);
@@ -72,7 +72,7 @@
 }
 .dropzone:focus-within{
     border-color: var(--brand-500);
-    box-shadow: 0 0 0 4px rgba(27,138,126,.16);
+    box-shadow: 0 0 0 4px rgba(169,139,94,.16);
 }
 .dropzone.is-dragging{
     border-color: var(--brand-500);
@@ -115,7 +115,7 @@
     width: 60px;
     height: 60px;
     margin-bottom: 8px;
-    border-radius: 20px;
+    border-radius: 0;
     background: var(--surface);
     color: var(--brand-600);
     box-shadow: var(--shadow-md);
@@ -141,8 +141,8 @@
     left: 12px;
     bottom: 12px;
     padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(20,33,43,.72);
+    border-radius: 0;
+    background: rgba(35,31,32,.72);
     -webkit-backdrop-filter: blur(8px);
             backdrop-filter: blur(8px);
     color: #fff;
@@ -160,7 +160,7 @@
     place-items: center;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: 0;
     background: rgba(255,255,255,.94);
     color: var(--ink);
     box-shadow: var(--shadow-md);
@@ -233,11 +233,11 @@
     position: absolute;
     right: 8px; bottom: 8px;
     padding: 3px 10px;
-    border-radius: 999px;
+    border-radius: 0;
     font-size: .72rem;
     font-weight: 700;
     color: #fff;
-    background: rgba(10,26,30,.7);
+    background: rgba(25,22,23,.7);
     backdrop-filter: blur(4px);
 }
 .preview-night{ font-size: .8rem; font-weight: 500; color: var(--ink-3); }
@@ -270,10 +270,10 @@
     .add-row{ gap: 12px; }
     .select-wrap > svg{ right: 14px; }
 
-    .dropzone{ height: 150px; border-radius: 16px; }
+    .dropzone{ height: 150px; border-radius: 0; }
     .dropzone-empty{ font-size: 12.5px; }
     .dropzone-empty strong{ font-size: 14px; }
-    .dropzone-icon{ width: 46px; height: 46px; margin-bottom: 4px; border-radius: 15px; }
+    .dropzone-icon{ width: 46px; height: 46px; margin-bottom: 4px; border-radius: 0; }
     .dropzone-icon svg{ width: 22px; height: 22px; }
     .dropzone-clear{ top: 8px; right: 8px; width: 34px; height: 34px; }
     .dropzone-change{ left: 8px; bottom: 8px; padding: 5px 12px; font-size: 12px; }

@@ -6,7 +6,7 @@
     gap: 2px;
     margin: 0 0 8px -4px;
     padding: 4px 10px 4px 4px;
-    border-radius: 999px;
+    border-radius: 0;
     color: var(--ink-2);
     font-size: .9rem;
     font-weight: 600;
@@ -32,9 +32,9 @@
 }
 
 /* loading skeleton */
-.edit-skel-photo{ height: 232px; border-radius: var(--r-lg); }
-.edit-skel-line{ height: 48px; border-radius: var(--r-md); }
-.edit-skel-area{ height: 120px; border-radius: var(--r-md); }
+.edit-skel-photo{ height: 232px; border-radius: 0; }
+.edit-skel-line{ height: 48px; border-radius: 0; }
+.edit-skel-area{ height: 120px; border-radius: 0; }
 
 @media (max-width: 560px){
     .edit-actions{ display: grid; grid-template-columns: 1fr; }

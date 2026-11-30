@@ -1,0 +1,85 @@
+/* typed custom properties so the browser can animate them smoothly */
+@property --ps{ syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --py{ syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --ang{ syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* ---------- scroll reveals (set by Motion.jsx, removed again once an element has arrived) ---------- */
+[data-reveal]{
+    transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease), clip-path 1.25s var(--ease), --ps 1.8s var(--ease) !important;
+    transition-delay: var(--d, 0ms) !important;
+}
+[data-reveal="fade"]{ opacity: 0; transform: translate3d(0, 16px, 0); }
+[data-reveal="up"]{ opacity: 0; transform: translate3d(0, 52px, 0); }
+[data-reveal="mask"]{ opacity: 0; transform: translate3d(0, .6em, 0); filter: blur(7px); }
+[data-reveal="zoom"]{ opacity: 0; transform: scale(.93); }
+[data-reveal="line"]{ transform: scaleX(0); transform-origin: center; }
+/* photos: the frame stays put, the picture inside is wiped in and eases from a zoom */
+[data-reveal="photo"] img{ clip-path: inset(0 100% 0 0); --ps: 1.38; }
+[data-reveal].is-in{ opacity: 1; transform: none; filter: none; }
+[data-reveal="photo"].is-in img{ clip-path: inset(0 0 0 0); --ps: 1.14; }
+
+/* ---------- parallax photos ---------- */
+[data-parallax]{
+    transform: translate3d(0, var(--py), 0) scale(var(--ps)) !important;
+    transition: --ps 1s var(--ease) !important;
+    animation: none !important;
+    will-change: transform;
+}
+.rr-photo:hover img[data-parallax], .ed-row:hover .ed-row-img img[data-parallax], .why-img:hover img[data-parallax]{ --ps: 1.22; }
+.why-img, .ed-row-img, .rr-photo{ overflow: hidden; }
+
+/* floating hero pictures (individual `translate` so it adds to the parallax transform) */
+@keyframes moFloat{ 0%,100%{ translate: 0 0; } 50%{ translate: 0 -14px; } }
+.hx-side.a{ animation: moFloat 7s ease-in-out infinite !important; }
+.hx-side.b{ animation: moFloat 9s ease-in-out -3.5s infinite !important; }
+
+/* slow drifting gold light behind the hero */
+.hx{ position: relative; }
+.hx::before, .hx::after{ content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(72px); }
+.hx::before{ width: 440px; height: 440px; left: -140px; top: 6%; background: radial-gradient(circle, rgba(184,149,95,.5), transparent 70%); animation: moOrbA 17s ease-in-out infinite alternate; }
+.hx::after{ width: 380px; height: 380px; right: -90px; bottom: 2%; background: radial-gradient(circle, rgba(154,122,74,.38), transparent 70%); animation: moOrbB 21s ease-in-out infinite alternate; }
+@keyframes moOrbA{ to{ transform: translate3d(130px, 80px, 0) scale(1.15); } }
+@keyframes moOrbB{ to{ transform: translate3d(-120px, -70px, 0) scale(1.2); } }
+
+/* ---------- scroll progress + back to top ---------- */
+.mo-progress{ position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; pointer-events: none; }
+.mo-progress i{ display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #8f7248, #e0c07f, #8f7248); background-size: 200% 100%; animation: moSheen 3s linear infinite; }
+@keyframes moSheen{ to{ background-position: -200% 0; } }
+
+.mo-top{
+    position: fixed; right: 22px; bottom: 22px; z-index: 55;
+    display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+    border: 0; border-radius: 0; background: var(--btn-tan); color: #fff; cursor: pointer;
+    box-shadow: 0 16px 36px rgba(35,31,32,.32);
+    opacity: 0; transform: translateY(26px) scale(.85); pointer-events: none;
+    transition: opacity .35s var(--ease), transform .5s var(--spring), background-color .2s;
+}
+.mo-top svg{ width: 22px; height: 22px; stroke-width: 2.2; }
+.mo-top.on{ opacity: 1; transform: none; pointer-events: auto; animation: moFloat 4s ease-in-out 1s infinite; }
+.mo-top:hover{ background: var(--btn-tan-hover); }
+.mo-top:focus-visible{ outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 700px){ .mo-top{ right: 14px; bottom: 92px; width: 46px; height: 46px; } }
+
+/* magnetic buttons */
+[data-magnetic]{ transition-property: transform, background-color, color, border-color, box-shadow, translate; }
+[data-magnetic]{ transition-duration: .25s; }
+
+/* ---------- sideways scrolling words ---------- */
+.mo-marquee{ position: relative; overflow: hidden; padding: clamp(36px, 6vw, 72px) 0; background: var(--sand); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mo-row{ display: flex; align-items: center; gap: clamp(30px, 5vw, 70px); width: max-content; white-space: nowrap; will-change: transform; font-family: var(--font-display); font-size: clamp(54px, 9vw, 132px); line-height: 1.05; }
+.mo-row span{ display: inline-flex; align-items: center; gap: clamp(30px, 5vw, 70px); }
+.mo-row span::after{ content: "\2726"; font-size: .34em; color: var(--tan); }
+.mo-row.outline{ color: transparent; -webkit-text-stroke: 1.5px var(--tan-deep); font-weight: 500; }
+.mo-row.solid{ margin-top: clamp(4px, 1vw, 14px); color: var(--navy); font-style: italic; font-weight: 500; }
+.mo-row.solid span::after{ color: var(--tan-deep); }
+
+/* ---------- page change ---------- */
+.page-enter{ animation: moPage .7s var(--ease) both; }
+@keyframes moPage{ from{ opacity: 0; } to{ opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce){
+    [data-reveal], [data-reveal] img{ opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
+    [data-parallax]{ transform: none !important; }
+    .hx-side.a, .hx-side.b, .hx::before, .hx::after, .mo-progress i, .mo-top.on, .page-enter{ animation: none !important; }
+    .mo-row{ transform: none !important; }
+}

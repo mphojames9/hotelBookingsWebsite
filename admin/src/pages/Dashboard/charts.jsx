@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useElementWidth } from '../../utils/hooks';
 import { formatCompact, formatDayLong, formatDayShort, formatRand, formatRandWhole } from '../../utils/format';
 
-export const DONUT_COLORS = ['#1B8A7E', '#B98B3E', '#3F6FA8', '#C9573F', '#8C6BB1', '#8A949A'];
+export const DONUT_COLORS = ['#A98B5E', '#B8955F', '#8F7248', '#C9573F', '#5B4E43', '#9A9083'];
 
 // Smooth curve through the points that never overshoots (monotone cubic interpolation),
 // so a quiet day never dips below zero.

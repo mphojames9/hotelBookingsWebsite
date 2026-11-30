@@ -19,7 +19,7 @@
     height: 44px;
     padding: 0 8px 0 16px;
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--surface);
     font-weight: 600;
     font-size: .92rem;
@@ -29,7 +29,7 @@
 }
 .filter:active{ transform: scale(.96); }
 @media (hover:hover){
-    .filter:not(.is-active):hover{ border-color: #C9C2B3; color: var(--ink); }
+    .filter:not(.is-active):hover{ border-color: #CFC5B3; color: var(--ink); }
 }
 
 .filter-count{
@@ -38,7 +38,7 @@
     min-width: 28px;
     height: 28px;
     padding: 0 8px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--bg);
     font-size: .8rem;
     font-variant-numeric: tabular-nums;
@@ -64,7 +64,7 @@
 }
 
 .order-card{
-    --tone: #1B8A7E;
+    --tone: #A98B5E;
     --tone-bg: var(--info-bg);
     --tone-ink: var(--info);
     display: grid;
@@ -72,8 +72,8 @@
     padding: 20px;
     transition: opacity .3s;
 }
-.order-card[data-tone="warn"]{ --tone: #C98A2B; --tone-bg: var(--warn-bg); --tone-ink: var(--warn); }
-.order-card[data-tone="info"]{ --tone: #1B8A7E; --tone-bg: var(--info-bg); --tone-ink: var(--info); }
+.order-card[data-tone="warn"]{ --tone: #B8955F; --tone-bg: var(--warn-bg); --tone-ink: var(--warn); }
+.order-card[data-tone="info"]{ --tone: #A98B5E; --tone-bg: var(--info-bg); --tone-ink: var(--info); }
 .order-card[data-tone="ok"]{   --tone: #17A673; --tone-bg: var(--ok-bg);   --tone-ink: var(--ok); }
 .order-card[data-tone="danger"]{ --tone: #D14B53; --tone-bg: var(--danger-bg); --tone-ink: var(--danger); }
 
@@ -90,7 +90,7 @@
     place-items: center;
     width: 46px;
     height: 46px;
-    border-radius: var(--r-md);
+    border-radius: 0;
     background: var(--tone-bg);
     color: var(--tone-ink);
     transition: background-color .4s, color .4s;
@@ -126,7 +126,7 @@
     flex-wrap: wrap;
     gap: 6px 14px;
     padding: 12px 16px;
-    border-radius: var(--r-md);
+    border-radius: 0;
     border: 1px solid var(--line);
     background: var(--surface);
 }
@@ -158,14 +158,14 @@
 .order-contact .stay-request{
     margin-top: 2px;
     padding: 10px 12px;
-    border-radius: var(--r-sm);
+    border-radius: 0;
     background: var(--gold-bg);
     color: var(--gold-ink);
 }
 .cancelled-pill{
     justify-self: start;
     padding: 6px 14px;
-    border-radius: 999px;
+    border-radius: 0;
     font-size: .82rem;
     font-weight: 700;
     color: var(--danger);
@@ -181,7 +181,7 @@
     display: grid;
     gap: 8px;
     padding: 14px 16px;
-    border-radius: var(--r-md);
+    border-radius: 0;
     background: var(--bg);
 }
 .order-items li{
@@ -253,7 +253,7 @@
     top: 8px;
     left: calc(100% / 6);
     height: 2px;
-    border-radius: 2px;
+    border-radius: 0;
 }
 .stepper::before{
     right: calc(100% / 6);
@@ -308,12 +308,12 @@
     display: flex;
     align-items: center;
     min-width: 188px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--tone-bg);
     color: var(--tone-ink);
     transition: background-color .4s, color .4s, box-shadow .2s;
 }
-.status-select:focus-within{ box-shadow: 0 0 0 4px rgba(27,138,126,.2); }
+.status-select:focus-within{ box-shadow: 0 0 0 4px rgba(169,139,94,.2); }
 .status-dot{
     position: absolute;
     left: 16px;
@@ -328,7 +328,7 @@
     height: 46px;
     padding: 0 40px 0 36px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 0;
     background: transparent;
     color: inherit;
     font-size: 16px;
@@ -370,14 +370,14 @@
     .order-list{ gap: 12px; }
     .order-card{ gap: 12px; padding: 14px; }
     .order-top{ gap: 10px; }
-    .order-icon{ width: 38px; height: 38px; border-radius: 12px; }
+    .order-icon{ width: 38px; height: 38px; border-radius: 0; }
     .order-icon svg{ width: 19px; height: 19px; }
     .order-who h3{ font-size: 14px; }
     .order-who span{ font-size: 12px; }
     .order-total strong{ font-size: 15px; }
     .order-total span{ font-size: 11.5px; }
 
-    .order-items{ gap: 6px; padding: 10px 12px; border-radius: 12px; }
+    .order-items{ gap: 6px; padding: 10px 12px; border-radius: 0; }
     .order-items li{ font-size: 13px; }
     .order-items .qty{ min-width: 28px; }
     .order-contact{ font-size: 13px; }

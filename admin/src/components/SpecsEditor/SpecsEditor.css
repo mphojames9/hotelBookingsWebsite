@@ -33,7 +33,7 @@
     height: 34px;
     padding: 0 12px 0 8px;
     border: 1px solid var(--brand-100);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--brand-50);
     color: var(--brand-700);
     font-size: .86rem;
@@ -63,7 +63,7 @@
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
+    border-radius: 0;
     color: var(--ink-3);
     transition: background-color .2s, color .2s, transform .2s var(--ease-spring);
 }
@@ -80,7 +80,7 @@
     width: 100%;
     min-height: 46px;
     border: 1.5px dashed var(--line-strong);
-    border-radius: var(--r-md);
+    border-radius: 0;
     background: transparent;
     color: var(--ink-2);
     font-weight: 600;
@@ -102,7 +102,7 @@
         grid-template-areas: "label remove" "value remove";
         padding: 10px;
         border: 1px solid var(--line);
-        border-radius: var(--r-md);
+        border-radius: 0;
         background: var(--surface);
         gap: 8px 6px;
     }

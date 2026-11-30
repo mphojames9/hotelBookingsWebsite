@@ -26,7 +26,7 @@
     height: 44px;
     padding: 0 8px 0 16px;
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--surface);
     color: var(--ink-2);
     font-weight: 600;
@@ -41,7 +41,7 @@
     min-width: 28px;
     height: 28px;
     padding: 0 8px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--bg);
     font-size: .8rem;
     font-variant-numeric: tabular-nums;
@@ -101,8 +101,8 @@
     color: #DDD7CA;
 }
 .rv-stars .on{
-    color: #D9A23B;
-    fill: #D9A23B;
+    color: #F0A21A;
+    fill: #F0A21A;
 }
 
 .rv-who{
@@ -120,7 +120,7 @@
     align-items: center;
     gap: 5px;
     padding: 3px 10px;
-    border-radius: 999px;
+    border-radius: 0;
     font-size: .78rem;
     font-weight: 700;
 }

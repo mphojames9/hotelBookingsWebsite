@@ -154,10 +154,14 @@ const List = () => {
                   <small className="list-stock">{item.totalRooms || 1} {(item.totalRooms || 1) === 1 ? "room" : "rooms"} · sleeps {item.maxGuests || 2}</small>
                 </p>
                 <div className="list-meta">
-                  <span className="chip">{item.category}</span>
-                  <span className="list-specs">{item.location ? `PrimeStay ${item.location}` : "No hotel set"}</span>
-                  {item.specs?.length > 0 && <span className="list-specs">{item.specs.length} {item.specs.length === 1 ? "amenity" : "amenities"}</span>}
-                  <p className="list-price">{formatRand(item.price)}<small> / night</small></p>
+                  <div className="list-type">
+                    <span className="chip">{item.category}</span>
+                    <small className="list-hotel">{item.location ? `PrimeStay ${item.location}` : "No hotel set"}</small>
+                  </div>
+                  <div className="list-rate">
+                    <p className="list-price">{formatRand(item.price)}<small> / night</small></p>
+                    {item.specs?.length > 0 && <small className="list-specs">{item.specs.length} {item.specs.length === 1 ? "amenity" : "amenities"}</small>}
+                  </div>
                 </div>
                 <div className="list-actions">
                   <Link

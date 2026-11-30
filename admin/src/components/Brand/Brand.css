@@ -16,7 +16,7 @@
 .brand-tag{
     padding: 4px 9px;
     border: 1px solid var(--gold);
-    border-radius: 6px;
+    border-radius: 0;
     font-size: .66rem;
     font-weight: 800;
     letter-spacing: .2em;
@@ -32,3 +32,4 @@
 }
 /* on the dark login panel the logo is shown in white */
 .auth-logo .brand-logo{ filter: brightness(0) invert(1); }
+.auth-logo .brand-tag{ color: #fff; border-color: rgba(255,255,255,.75); }

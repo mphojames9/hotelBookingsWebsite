@@ -1,43 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
 
 /* ------------------------------------------------------------------
    Design tokens
-   PrimeStay: deep teal brand, warm ivory neutrals, champagne-gold accent.
+   PrimeStay: charcoal and tan, warm ivory neutrals, square corners (same design system as the website).
 ------------------------------------------------------------------- */
 :root{
-  --brand-50:#EBF5F3;
-  --brand-100:#D4EAE6;
-  --brand-300:#6DB8AE;
-  --brand-500:#1B8A7E;
-  --brand-600:#0E6F66;
-  --brand-700:#0A5650;
+  --brand-50:#F5EFE4;
+  --brand-100:#EADFCB;
+  --brand-300:#CDB689;
+  --brand-500:#A98B5E;
+  --brand-600:#9A7C4E;
+  --brand-700:#7F6540;
 
-  --gold:#B98B3E;
-  --gold-bg:#F8EFDD;
-  --gold-ink:#8A6420;
+  --gold:#B8955F;
+  --gold-bg:#F3ECE0;
+  --gold-ink:#8F7248;
 
-  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-display:'Cormorant Garamond','Fanwood Text',Georgia,serif;
+  --font-body:'Barlow','Segoe UI',system-ui,sans-serif;
+  --font-cond:'Barlow Condensed','Barlow','Arial Narrow',sans-serif;
+  --tan:#A98B5E;
+  --tan-deep:#8F7248;
+  --btn-tan:#9A7C4E;
+  --btn-tan-hover:#7F6540;
 
-  --ink:#14212B;
-  --ink-2:#4B5963;
-  --ink-3:#7E8A92;
-  --line:#E7E3DA;
-  --line-strong:#D6D0C4;
-  --bg:#F6F4EF;
+  --ink:#231F20;
+  --ink-2:#4F4842;
+  --ink-3:#6E665D;
+  --line:#E6DFD2;
+  --line-strong:#D9CFBE;
+  --bg:#F6F2EB;
   --surface:#FFFFFF;
 
   --ok:#12805C;     --ok-bg:#E3F6EE;
   --warn:#A95F00;   --warn-bg:#FFF1DB;
-  --info:#0A6FA8;   --info-bg:#E2F2FB;
+  --info:#8F7248;   --info-bg:#F3ECE0;
   --danger:#C7323B; --danger-bg:#FDEBEC;
 
-  --r-sm:10px;
-  --r-md:14px;
-  --r-lg:20px;
+  --r-sm:0;
+  --r-md:0;
+  --r-lg:0;
 
-  --shadow-sm:0 1px 2px rgba(20,33,43,.05), 0 1px 1px rgba(20,33,43,.03);
-  --shadow-md:0 10px 28px -10px rgba(20,48,50,.16), 0 2px 6px rgba(20,33,43,.05);
-  --shadow-lg:0 28px 64px -22px rgba(12,44,48,.35), 0 10px 22px -10px rgba(12,44,48,.16);
+  --shadow-sm:0 1px 2px rgba(35,31,32,.05), 0 1px 1px rgba(35,31,32,.03);
+  --shadow-md:0 10px 28px -10px rgba(35,31,32,.16), 0 2px 6px rgba(35,31,32,.05);
+  --shadow-lg:0 28px 64px -22px rgba(35,31,32,.35), 0 10px 22px -10px rgba(35,31,32,.16);
 
   --ease-out:cubic-bezier(.22,1,.36,1);
   --ease-spring:cubic-bezier(.34,1.36,.64,1);
@@ -45,10 +51,10 @@
   --nav-h:64px;
   --dock-h:68px;
 
-  --toastify-font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  --toastify-font-family:'Barlow',system-ui,sans-serif;
   --toastify-color-success:#2C9A6B;
   --toastify-color-error:#E5484D;
-  --toastify-color-info:#1B8A7E;
+  --toastify-color-info:#A98B5E;
 }
 
 /* ------------------------------------------------------------------
@@ -63,7 +69,7 @@ html{
 }
 
 body{
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-family:var(--font-body);
   background:var(--bg);
   color:var(--ink);
   line-height:1.5;
@@ -117,10 +123,19 @@ button:disabled{cursor:not-allowed}
 }
 .page-head h1{
   font-family:var(--font-display);
-  font-size:clamp(1.65rem,1.3rem + 1.3vw,2.2rem);
-  font-weight:600;
-  letter-spacing:-.015em;
-  line-height:1.15;
+  font-size:clamp(2.1rem,1.6rem + 1.8vw,3rem);
+  font-weight:500;
+  letter-spacing:0;
+  line-height:1.05;
+}
+/* tan eyebrow rule above every page title, like the website's section heads */
+.page-head h1::before{
+  content:"";
+  display:block;
+  width:34px;
+  height:2px;
+  margin-bottom:12px;
+  background:var(--tan);
 }
 .page-head p{margin-top:4px;color:var(--ink-2);font-size:.95rem}
 
@@ -138,7 +153,7 @@ button:disabled{cursor:not-allowed}
 .card{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:var(--r-lg);
+  border-radius:0;
   box-shadow:var(--shadow-sm);
 }
 
@@ -148,36 +163,38 @@ button:disabled{cursor:not-allowed}
   justify-content:center;
   gap:8px;
   min-height:48px;
-  padding:0 22px;
-  border-radius:var(--r-md);
-  font-weight:700;
-  font-size:.97rem;
+  padding:0 24px;
+  border:1px solid transparent;
+  border-radius:0;
+  font-family:var(--font-cond);
+  font-weight:500;
+  font-size:1rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
   white-space:nowrap;
-  transition:transform .2s var(--ease-out), box-shadow .25s, filter .2s, background-color .2s, border-color .2s;
+  transition:transform .2s var(--ease-out), box-shadow .25s, background-color .2s, border-color .2s, color .2s;
 }
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn:disabled{opacity:.6}
 
 .btn-primary{
   color:#fff;
-  background:linear-gradient(180deg,#128579 0%,#0B6159 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 10px 20px -10px rgba(14,111,102,.8);
+  background:var(--btn-tan);
 }
 .btn-ghost{
   background:var(--surface);
-  border:1px solid var(--line-strong);
+  border:1px solid var(--ink);
   color:var(--ink);
 }
 .btn-danger{
   color:#fff;
   background:var(--danger);
-  box-shadow:0 10px 20px -10px rgba(199,50,59,.7);
 }
 
 @media (hover:hover){
-  .btn-primary:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
-  .btn-ghost:hover:not(:disabled){background:var(--bg)}
-  .btn-danger:hover:not(:disabled){filter:brightness(1.06)}
+  .btn-primary:hover:not(:disabled){background:var(--btn-tan-hover);transform:translateY(-1px)}
+  .btn-ghost:hover:not(:disabled){background:var(--ink);color:#fff}
+  .btn-danger:hover:not(:disabled){filter:brightness(.92);transform:translateY(-1px)}
 }
 
 .icon-btn{
@@ -185,7 +202,7 @@ button:disabled{cursor:not-allowed}
   place-items:center;
   width:44px;
   height:44px;
-  border-radius:var(--r-md);
+  border-radius:0;
   color:var(--ink-3);
   transition:background-color .2s, color .2s, transform .2s var(--ease-out);
 }
@@ -200,11 +217,14 @@ button:disabled{cursor:not-allowed}
   align-items:center;
   height:26px;
   padding:0 11px;
-  border-radius:999px;
+  border-radius:0;
   background:var(--brand-50);
-  color:var(--brand-700);
-  font-size:.78rem;
-  font-weight:600;
+  color:var(--tan-deep);
+  font-family:var(--font-cond);
+  font-size:.8rem;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
   white-space:nowrap;
 }
 
@@ -215,7 +235,7 @@ button:disabled{cursor:not-allowed}
 .control-wrap{
   width:100%;
   border:1.5px solid var(--line-strong);
-  border-radius:var(--r-md);
+  border-radius:0;
   background:var(--surface);
   transition:border-color .2s, box-shadow .2s;
 }
@@ -228,12 +248,12 @@ textarea.control{padding:14px 16px;min-height:132px;resize:vertical;line-height:
 select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
 .control::placeholder,.control-bare::placeholder{color:var(--ink-3)}
 
-.control:hover,.control-wrap:hover{border-color:#C9C2B3}
+.control:hover,.control-wrap:hover{border-color:#CFC5B3}
 .control:focus,
 .control-wrap:focus-within{
   outline:none;
-  border-color:var(--brand-500);
-  box-shadow:0 0 0 4px rgba(27,138,126,.16);
+  border-color:var(--ink);
+  box-shadow:0 0 0 3px rgba(169,139,94,.28);
 }
 
 .control-wrap{
@@ -291,8 +311,8 @@ select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor
 .skeleton{
   position:relative;
   overflow:hidden;
-  background:#E8EEF5;
-  border-radius:10px;
+  background:#F1EBDF;
+  border-radius:0;
 }
 .skeleton::after{
   content:"";
@@ -318,11 +338,11 @@ select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor
   width:72px;
   height:72px;
   margin-bottom:8px;
-  border-radius:24px;
+  border-radius:50%;
   background:var(--brand-50);
-  color:var(--brand-600);
+  color:var(--tan-deep);
 }
-.empty h3{font-size:1.1rem;font-weight:700}
+.empty h3{font-family:var(--font-display);font-size:1.6rem;font-weight:500}
 .empty p{max-width:36ch;color:var(--ink-2)}
 .empty .btn{margin-top:12px}
 
@@ -330,7 +350,7 @@ select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor
    Toasts (react-toastify)
 ------------------------------------------------------------------- */
 .Toastify__toast{
-  border-radius:16px;
+  border-radius:0;
   padding:6px 8px;
   min-height:56px;
   font-weight:600;
@@ -378,29 +398,29 @@ select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor
     padding-bottom:calc(var(--dock-h) + 30px + env(safe-area-inset-bottom,0px));
   }
 
-  .card{border-radius:16px}
+  .card{border-radius:0}
 
   .page-head{margin-bottom:16px;gap:10px}
-  .page-head h1{font-size:22px}
+  .page-head h1{font-size:30px}
   .page-head p{margin-top:2px;font-size:13px}
 
-  .btn{min-height:44px;padding:0 16px;border-radius:12px;font-size:14px}
+  .btn{min-height:44px;padding:0 16px;border-radius:0;font-size:14px;letter-spacing:.14em}
   .icon-btn{width:40px;height:40px}
   .chip{height:22px;padding:0 9px;font-size:11.5px}
 
   /* 16px text stays on inputs so iOS Safari doesn't zoom in when focused */
-  .control{min-height:46px;padding:0 14px;border-radius:12px}
+  .control{min-height:46px;padding:0 14px;border-radius:0}
   textarea.control{padding:12px 14px;min-height:104px}
   select.control{padding-right:40px}
-  .control-wrap{padding-left:14px;border-radius:12px}
+  .control-wrap{padding-left:14px;border-radius:0}
   .control-bare{min-height:44px}
 
   .empty{padding:36px 20px}
-  .empty-icon{width:56px;height:56px;border-radius:18px;margin-bottom:4px}
-  .empty h3{font-size:1rem}
+  .empty-icon{width:56px;height:56px;border-radius:50%;margin-bottom:4px}
+  .empty h3{font-size:1.4rem}
   .empty p{font-size:13px}
 
-  .Toastify__toast{min-height:48px;border-radius:14px;font-size:13px}
+  .Toastify__toast{min-height:48px;border-radius:0;font-size:13px}
 }
 
 /* ---------- small screens ---------- */

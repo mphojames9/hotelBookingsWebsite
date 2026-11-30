@@ -40,7 +40,7 @@
     width: 64px;
     height: 64px;
     overflow: hidden;
-    border-radius: var(--r-md);
+    border-radius: 0;
     background: var(--bg);
     color: var(--ink-3);
 }
@@ -59,7 +59,9 @@
 
 /* chip + price are separate cells on desktop, one stacked block on mobile */
 .list-meta{ display: contents; }
-.list-meta .chip{ justify-self: start; }
+.list-type{ display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.list-hotel{ color: var(--ink-2); font-size: .85rem; font-weight: 500; }
+.list-rate{ display: grid; gap: 2px; min-width: 0; }
 
 .list-specs{
     color: var(--ink-3);
@@ -81,7 +83,10 @@
 .list-stock.is-out{ color: #B3261E; }
 
 .list-price{
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
 .list-price small{
@@ -119,10 +124,10 @@
 }
 
 /* skeleton shapes */
-.skel-thumb{ width: 64px; height: 64px; border-radius: var(--r-md); }
+.skel-thumb{ width: 64px; height: 64px; border-radius: 0; }
 .skel-line{ height: 14px; width: 80%; }
 .skel-line.short{ width: 50%; }
-.skel-chip{ height: 24px; width: 90px; border-radius: 999px; }
+.skel-chip{ height: 24px; width: 90px; border-radius: 0; }
 
 /* ---------- mobile: each row becomes a compact product card ---------- */
 @media (max-width: 720px){
@@ -146,9 +151,11 @@
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 4px 10px;
+        gap: 4px 12px;
         align-self: start;
     }
+    .list-type{ display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+    .list-rate{ display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
 
     /* skeleton rows reuse the same grid */
     .list-row > .skel-line:not(.short){ grid-area: name; }
@@ -174,10 +181,10 @@
     }
     .list-row > .thumb,
     .list-row > .skel-thumb{ width: 56px; height: 56px; }
-    .thumb{ border-radius: 12px; }
+    .thumb{ border-radius: 0; }
     .thumb svg{ width: 18px; height: 18px; }
     .list-name{ font-size: 14px; line-height: 1.3; }
-    .list-price{ font-size: 13px; }
+    .list-price{ font-size: 1.15rem; }
     .list-meta{ gap: 2px 8px; }
     .list-row .icon-btn svg{ width: 17px; height: 17px; }
     .list-actions{ gap: 4px; }

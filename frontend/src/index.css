@@ -40,6 +40,8 @@
     --font-cond: "Barlow Condensed", "Barlow", "Arial Narrow", sans-serif;
     --tan: #a98b5e;            /* signature tan: buttons, prices, icons */
     --tan-deep: #8f7248;
+    --btn-tan: #9a7c4e;         /* tan buttons: white text */
+    --btn-tan-hover: #7f6540;
 }
 
 @media (min-width: 761px){
@@ -214,7 +216,7 @@ button{
     gap: 2px;
     padding: 3px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--paper);
     justify-self: start;
 }
@@ -225,7 +227,7 @@ button{
     display: grid;
     place-items: center;
     border: none;
-    border-radius: 50%;
+    border-radius: 0;
     background: transparent;
     transition: background-color 150ms, transform 200ms var(--spring);
 }
@@ -268,7 +270,7 @@ button{
     height: 52px;
     padding: 0 16px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 0;
     background: var(--paper);
     font-size: 16px; /* 16px stops iOS from zooming into the field */
     width: 100%;
@@ -352,14 +354,14 @@ button{
     .btn{
         min-height: 42px;
         padding: 0 16px;
-        border-radius: 12px;
+        border-radius: 0;
         font-size: .95rem;
     }
 
     .btn-sm{
         min-height: 34px;
         padding: 0 13px;
-        border-radius: 10px;
+        border-radius: 0;
         font-size: .88rem;
     }
 
@@ -380,7 +382,7 @@ button{
 
     .field input{
         height: 44px;
-        border-radius: 12px;
+        border-radius: 0;
     }
 }
 

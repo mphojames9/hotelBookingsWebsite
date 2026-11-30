@@ -20,6 +20,7 @@ import Offers from './pages/Site/Offers';
 import About from './pages/Site/About';
 import FaqPage from './pages/Site/FaqPage';
 import Contact from './pages/Site/Contact';
+import Motion from './components/Motion/Motion';
 
 const App = () => {
 
@@ -43,6 +44,7 @@ const App = () => {
       {showLogin ? <LoginPopup setShowLogin={setShowLogin}/> : null}
       <NavBar setShowLogin={setShowLogin} />
       <main className={['/cart','/placeOder','/verify','/myorders'].includes(pathname)?'app':'app app-wide'}>
+        <div key={pathname} className="page-enter">
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/cart' element={<Cart setShowLogin={setShowLogin} />} />
@@ -59,11 +61,13 @@ const App = () => {
           <Route path='/contact' element={<Contact />} />
           <Route path='*' element={<Navigate to='/' replace />} />
         </Routes>
+        </div>
       </main>
       <Footer />
       <Toast />
       <ProductSheet />
       <Lightbox />
+      <Motion />
       <Spotlight />
     </>
   );
