@@ -112,3 +112,10 @@
 
 /* header: frosted glass once the page is scrolled */
 .nv.scrolled .nv-bar{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 34px rgba(35,31,32,.08)}
+
+/* admin login shortcuts */
+.nv-util-admin{border:1px solid rgba(255,255,255,.35);margin-left:6px}
+.nv-util-admin svg{width:15px;height:15px;color:#e9cf98}
+.nv-util-admin:hover{background:var(--btn-tan);border-color:var(--btn-tan)}
+.nv-d-admin{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;background:#fff;color:#231f20;border:1px solid #231f20;text-decoration:none}
+.nv-d-admin svg{width:18px;height:18px}

@@ -1,6 +1,6 @@
 .toast-region{
     position: fixed;
-    z-index: 45;
+    z-index: 320;
     left: 50%;
     bottom: 28px;
     width: min(440px, calc(100% - 24px));

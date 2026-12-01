@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { assets } from '../../assets/assets';
 import { Newsletter } from '../Editorial/Editorial';
 import { FacebookIcon, InstagramIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon, XIcon } from '../Icons';
-import { CONTACT, LOCATIONS } from '../../data/site';
+import { ADMIN_URL, CONTACT, LOCATIONS } from '../../data/site';
 
 const Footer = () => (
   <footer className="ps-footer" id="footer">
@@ -61,6 +61,7 @@ const Footer = () => (
           <li><Link to="/contact">Contact us</Link></li>
           <li><Link to="/myorders">My bookings</Link></li>
           <li><Link to="/cart">Your stay</Link></li>
+          <li><a href={ADMIN_URL} target="_blank" rel="noopener noreferrer">Admin login</a></li>
         </ul>
       </div>
     </div>

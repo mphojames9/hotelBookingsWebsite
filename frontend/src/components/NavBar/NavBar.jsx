@@ -6,7 +6,7 @@ import { StoreContext } from '../../context/StoreContext';
 import { formatPrice } from '../../utils/format';
 import { openSpotlight } from '../Spotlight/Spotlight';
 
-import { CONTACT } from '../../data/site';
+import { ADMIN_URL, CONTACT } from '../../data/site';
 
 const HOME = '/';
 
@@ -27,6 +27,7 @@ const PATHS = {
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4',
   check: 'm5 12 5 5 9-10',
+  shield: 'M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4',
   pin: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
   food: 'M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11',
   compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM15.5 8.5l-2 5-5 2 2-5 5-2Z',
@@ -147,6 +148,7 @@ const NavBar = ({ setShowLogin }) => {
               )}
             </div>
             <Link to="/myorders" className="nv-util-btn">My bookings</Link>
+            <a href={ADMIN_URL} target="_blank" rel="noopener noreferrer" className="nv-util-btn nv-util-admin"><Ico n="shield" />Admin login</a>
           </div>
         </div>
       </div>
@@ -243,10 +245,12 @@ const NavBar = ({ setShowLogin }) => {
               <div className="nv-drop nv-drop-r" data-panel="account" role="menu" onKeyDown={panelKey}>
                 {token ? <>
                   <Item icon="cal" title="My bookings" desc="Upcoming and past stays" href="/myorders" role="menuitem" onClick={(e) => { e.preventDefault(); setOpen(null); navigate('/myorders'); }} />
+                  <Item icon="shield" title="Admin login" desc="Manage rooms and bookings" href={ADMIN_URL} target="_blank" rel="noopener noreferrer" role="menuitem" onClick={() => setOpen(null)} />
                   <button role="menuitem" type="button" className="nv-plain" onClick={() => { setOpen(null); logout(); navigate(HOME); }}>Sign out</button>
                 </> : <>
                   <button role="menuitem" type="button" className="nv-primary" onClick={() => { setOpen(null); setShowLogin(true); }}>Sign in / Join</button>
                   <Item icon="cal" title="My bookings" desc="Sign in to view" href="/myorders" role="menuitem" onClick={(e) => { e.preventDefault(); setOpen(null); navigate('/myorders'); }} />
+                  <Item icon="shield" title="Admin login" desc="Manage rooms and bookings" href={ADMIN_URL} target="_blank" rel="noopener noreferrer" role="menuitem" onClick={() => setOpen(null)} />
                 </>}
               </div>
             )}
@@ -287,6 +291,7 @@ const NavBar = ({ setShowLogin }) => {
           {token
             ? <button type="button" className="nv-d-cta" onClick={() => { logout(); setMobile(false); navigate(HOME); }}>Sign out</button>
             : <button type="button" className="nv-d-cta" onClick={() => { setMobile(false); setShowLogin(true); }}>Sign in / Join</button>}
+          <a href={ADMIN_URL} target="_blank" rel="noopener noreferrer" className="nv-d-cta nv-d-admin" onClick={() => setMobile(false)}><Ico n="shield" />Admin login</a>
         </div>
       )}
     </header>
