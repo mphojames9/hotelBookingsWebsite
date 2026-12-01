@@ -27,9 +27,11 @@ import spaSuite from '../assets/photos/spa-suite.jpg';
 
 export const IMG = { heroLiving, heroTwin, heroRooms, heroDining, suiteKitchen, suiteDesk, twinSuite, bedroomBench, roomSkyline, roomModern, fourPoster, bedroomChandelier, suiteDouble, suiteTriple, diningSalad, diningRoom, diningSeafood, diningPlate, diningDessert, spaMassage, spaRoom, spaPool, spaSuite };
 
-// Where the admin panel lives. Set VITE_ADMIN_URL in the storefront's environment (e.g. https://your-admin.onrender.com).
+// Where the admin panel lives. On the live site the Admin login buttons go to the deployed admin;
+// on your own computer they go to the local admin. VITE_ADMIN_URL overrides both.
+const DEPLOYED_ADMIN = 'https://hotelbookingswebsite.onrender.com';
 const onLocalhost = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
-export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || (onLocalhost ? 'http://localhost:5174' : '/admin/');
+export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || (onLocalhost ? 'http://localhost:5174' : DEPLOYED_ADMIN);
 
 export const CONTACT = {
   phone: '+27 11 233 1245',
