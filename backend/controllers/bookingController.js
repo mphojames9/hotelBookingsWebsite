@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import bookingModel from "../models/bookingModel.js";
 import userModel from "../models/userModel.js";
 import roomModel from "../models/roomModel.js";
+import promoModel from "../models/promoModel.js";
+import { evaluatePromo, normaliseCode } from "../utils/promo.js";
 
 const STATUSES = ["Confirmed","Checked in","Checked out","Cancelled"];
 const GUEST_FIELDS = ["firstName","lastName","email","phone","country"];
@@ -96,13 +98,33 @@ const placeBooking = async (req,res) => {
         }
         if (guests > capacity) return res.status(400).json({success:false,message:`The rooms you chose sleep ${capacity} guest(s) in total`})
 
-        const amount = lines.reduce((sum,l) => sum + l.price * l.quantity,0) * nights;
-        booking = await bookingModel.create({userId:req.userId,items:lines,checkIn,checkOut,nights,guests,amount,guest:cleanGuest});
+        const subtotal = lines.reduce((sum,l) => sum + l.price * l.quantity,0) * nights;
+
+        // promo code: checked again here, on the server, so the browser can never set its own discount
+        let discount = 0, promoCode = "";
+        const enteredCode = normaliseCode(req.body.promoCode);
+        if (enteredCode) {
+            const promo = await promoModel.findOne({code:enteredCode});
+            const result = evaluatePromo(promo,{subtotal,nights});
+            if (!result.ok) return res.status(400).json({success:false,message:result.message})
+            discount = result.discount;
+            promoCode = promo.code;
+        }
+        const amount = Math.round((subtotal - discount)*100)/100;
+        booking = await bookingModel.create({userId:req.userId,items:lines,checkIn,checkOut,nights,guests,subtotal,discount,promoCode,amount,guest:cleanGuest});
+
+        // the discount goes to Stripe as a one-time coupon, so the card page shows the same total
+        const discounts = [];
+        if (discount > 0) {
+            const coupon = await stripe.coupons.create({amount_off:Math.round(discount*100),currency:"zar",duration:"once",max_redemptions:1,name:`Promo ${promoCode}`.slice(0,40)});
+            discounts.push({coupon:coupon.id});
+        }
 
         const session = await stripe.checkout.sessions.create({
             mode:"payment",
             payment_method_types:["card"],
             customer_email:cleanGuest.email,
+            ...(discounts.length ? {discounts} : {}),
             expires_at:Math.floor(Date.now()/1000) + SESSION_MINUTES*60,
             line_items:lines.map(l => ({
                 price_data:{currency:"zar",product_data:{name:`${l.name}: ${nights} night${nights>1?"s":""}, ${inStr} to ${outStr}`},unit_amount:Math.round(l.price*nights*100)},
@@ -132,8 +154,9 @@ const verifyBooking = async (req,res) => {
         const stripe = getStripe();
         const session = await stripe.checkout.sessions.retrieve(booking.stripeSessionId);
         if (session.payment_status === "paid") {
-            booking.payment = true;
-            await booking.save();
+            // flip "paid" exactly once, so a promo code is counted once even if this page is reloaded
+            const flipped = await bookingModel.findOneAndUpdate({_id:booking._id,payment:false},{payment:true});
+            if (flipped && booking.promoCode) await promoModel.updateOne({code:booking.promoCode},{$inc:{usedCount:1}});
             await userModel.findByIdAndUpdate(req.userId,{cartData:{}});
             return res.json({success:true,message:"Paid"})
         }

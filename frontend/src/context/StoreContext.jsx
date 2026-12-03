@@ -118,6 +118,51 @@ const StoreContextProvider = (props) => {
     }
     // whole stay (nightly total x nights)
     const getTotalCartAmount = () => getNightlyTotal() * nights;
+    // ---- promo code: the server decides; what is shown here is a live preview that re-checks itself ----
+    const [promoCode,setPromoCode] = useState(()=>sessionStorage.getItem("promoCode") || "");
+    const [promo,setPromo] = useState(null);              // {code,label,summary,subtotal,discount,total}
+    const [promoMessage,setPromoMessage] = useState("");  // why a code did not work
+    const [promoBusy,setPromoBusy] = useState(false);
+
+    const checkPromo = async (code,{silent=false} = {}) => {
+        const items = Object.entries(cartItems).filter(([,q])=>q > 0).map(([id,quantity])=>({id,quantity}));
+        setPromoBusy(true);
+        try {
+            const res = await axios.post(url+"/api/promo/validate",{code,items,checkIn:stay.checkIn,checkOut:stay.checkOut});
+            if (res.data.success) {
+                setPromo(res.data);
+                setPromoCode(res.data.code);
+                sessionStorage.setItem("promoCode",res.data.code);
+                setPromoMessage("");
+                return true;
+            }
+            if (silent) {                 // rooms or dates changed and the code no longer fits
+                setPromo(null);
+                setPromoCode("");
+                sessionStorage.removeItem("promoCode");
+                setPromoMessage(`${res.data.message}, so it was removed.`);
+            } else {
+                setPromoMessage(res.data.message);
+            }
+            return false;
+        } catch (error) {
+            setPromoMessage(error.response?.data?.message || "Could not check that code. Please try again.");
+            return false;
+        } finally {
+            setPromoBusy(false);
+        }
+    }
+    const applyPromo = (code) => checkPromo(code);
+    const clearPromo = () => {
+        setPromo(null);
+        setPromoCode("");
+        setPromoMessage("");
+        sessionStorage.removeItem("promoCode");
+    }
+    // only count a discount that was worked out for exactly what is in the cart now
+    const getDiscount = () => (promo && promo.subtotal === getTotalCartAmount()) ? promo.discount : 0;
+    const getPayableTotal = () => Math.max(0,getTotalCartAmount() - getDiscount());
+
     const guestCapacity = () => food_list.reduce((sum,r)=>sum + (cartItems[r._id]||0)*(r.maxGuests||2),0);
 
     const fetchRooms = async () => {
@@ -166,6 +211,14 @@ const StoreContextProvider = (props) => {
         return ()=>{ cancelled = true; };
     },[stay.checkIn,stay.checkOut,food_list.length]);
 
+    // keep the discount honest when the rooms or the dates change
+    useEffect(()=>{
+        if (!promoCode || !ready) return undefined;
+        if (getNightlyTotal() === 0) { setPromo(null); return undefined; }
+        const timer = setTimeout(()=>checkPromo(promoCode,{silent:true}),350);
+        return ()=>clearTimeout(timer);
+    },[promoCode,ready,cartItems,stay.checkIn,stay.checkOut]);
+
     const loadCartData = async (t) => {
         try {
             const response = await axios.post(url+"/api/cart/get",{},authConfig(t));
@@ -200,6 +253,7 @@ const StoreContextProvider = (props) => {
         food_list, cartItems, setCartItems, addToCart, removeFromCart, clearFromCart,
         getTotalCartAmount, getNightlyTotal, guestCapacity,
         stay, setStay, nights, roomsLeft,
+        promo, promoCode, promoMessage, promoBusy, applyPromo, clearPromo, getDiscount, getPayableTotal,
         ratings, fetchRatings, hotelRating, handleAuth: handleAuthError,
         url, token, setToken, login, logout, ready, authConfig
     }));

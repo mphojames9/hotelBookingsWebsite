@@ -14,7 +14,7 @@ const Field = ({label, ...props}) => (
 
 const PlaceOder = () => {
 
-  const {getTotalCartAmount, token, food_list, cartItems, stay, url, ready, authConfig} = useContext(StoreContext);
+  const {getTotalCartAmount, token, food_list, cartItems, stay, url, ready, authConfig, promo, getDiscount, clearPromo} = useContext(StoreContext);
   const navigate = useNavigate();
 
   const [submitting,setSubmitting] = useState(false);
@@ -45,13 +45,14 @@ const PlaceOder = () => {
 
     setSubmitting(true);
     try {
-      const response = await axios.post(url+"/api/booking/place",{guest:data,items,checkIn:stay.checkIn,checkOut:stay.checkOut,guests:stay.guests},authConfig());
+      const response = await axios.post(url+"/api/booking/place",{guest:data,items,checkIn:stay.checkIn,checkOut:stay.checkOut,guests:stay.guests,promoCode:getDiscount() > 0 ? promo?.code : ""},authConfig());
       if (response.data.success) {
         window.location.replace(response.data.session_url);
       } else {
         alert(response.data.message);
       }
     } catch (error) {
+      if (/promo|redeemed|expired|needs a/i.test(error.response?.data?.message || "")) clearPromo();
       alert(error.response?.data?.message || "Could not make your booking. Please try again.");
     } finally {
       setSubmitting(false);

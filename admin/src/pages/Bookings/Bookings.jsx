@@ -154,6 +154,7 @@ const Bookings = () => {
                   </div>
                   <div className="order-total">
                     <strong>{formatRand(booking.amount)}</strong>
+                    {booking.discount > 0 && <small className="bk-promo">Promo {booking.promoCode} −{formatRand(booking.discount)}</small>}
                     <span>{roomCount} {roomCount === 1 ? "room" : "rooms"}</span>
                   </div>
                 </header>

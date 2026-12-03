@@ -395,3 +395,5 @@
     .order-card .skel-b{ height: 64px; }
     .order-card .skel-c{ height: 38px; }
 }
+
+.bk-promo{ display: block; margin-top: 2px; font-size: .78rem; font-weight: 700; color: var(--ok); }

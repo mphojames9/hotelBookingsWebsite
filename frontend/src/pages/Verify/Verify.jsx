@@ -10,7 +10,7 @@ const Verify = () => {
 
   const [searchParams] = useSearchParams();
   const bookingId = searchParams.get("bookingId");
-  const {url,token,ready,setCartItems,authConfig} = useContext(StoreContext);
+  const {url,token,ready,setCartItems,authConfig,clearPromo} = useContext(StoreContext);
   const navigate = useNavigate();
 
   useEffect(()=>{
@@ -24,6 +24,7 @@ const Verify = () => {
         const response = await axios.post(url+"/api/booking/verify",{bookingId},authConfig());
         if (response.data.success) {
           setCartItems({});
+          clearPromo();
           navigate('/myorders');
         } else {
           navigate('/cart');

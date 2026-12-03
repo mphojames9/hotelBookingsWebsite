@@ -85,6 +85,7 @@ const MyOrders = ({setShowLogin}) => {
                   </div>
                   <p className="order-items">{b.items.map((item)=>`${item.name} × ${item.quantity}`).join(", ")}</p>
                   <strong className="order-amount">{formatPrice(b.amount)}</strong>
+                  {b.discount > 0 && <span className="order-promo">Promo {b.promoCode}: you saved {formatPrice(b.discount)}</span>}
                   <span className={`status status-${statusClass(b.status)}`}>{b.status}</span>
                   {b.guest?.requests && <p className="order-items">Your request: {b.guest.requests}</p>}
                   {b.status === 'Checked out' && (

@@ -1,0 +1,89 @@
+/* shares the filter bar and search styles of the Reviews page */
+@import '../Reviews/Reviews.css';
+
+.pm-list{ display: grid; gap: 14px; }
+.pm-skeleton{ height: 130px; }
+.pm-card{ display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; align-items: stretch; padding: 0; overflow: hidden; }
+.pm-stub{ display: grid; align-content: center; gap: 6px; padding: 20px 22px; background: var(--bg); border-right: 2px dashed var(--line-strong); }
+.pm-code{ font-family: var(--font-cond); font-weight: 600; font-size: 1.55rem; letter-spacing: .16em; color: var(--ink); overflow-wrap: anywhere; }
+.pm-off{ font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; color: var(--tan-deep); }
+.pm-body{ display: grid; align-content: center; gap: 8px; padding: 18px 22px; min-width: 0; }
+.pm-top{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pm-top h3{ font-size: 1.05rem; font-weight: 700; margin: 0; }
+.pm-status{ padding: 3px 10px; font: 500 .8rem var(--font-cond); letter-spacing: .14em; text-transform: uppercase; background: var(--bg); color: var(--ink-2); }
+.pm-status.s-on{ background: var(--ok-bg); color: var(--ok); }
+.pm-status.s-soon{ background: var(--brand-50); color: var(--tan-deep); }
+.pm-status.s-ended{ background: var(--danger-bg); color: var(--danger); }
+.pm-rules{ margin: 0; color: var(--ink-2); font-size: .95rem; }
+.pm-meta{ display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--ink-2); font-size: .88rem; }
+.pm-meta b{ color: var(--ink); }
+.pm-bar{ display: inline-block; width: 90px; height: 6px; margin-left: 10px; vertical-align: middle; background: var(--line); }
+.pm-bar u{ display: block; height: 100%; background: var(--btn-tan); text-decoration: none; }
+.pm-card.is-off, .pm-card.is-ended{ opacity: .78; }
+.pm-actions{ display: flex; align-items: center; gap: 10px; padding: 0 22px; }
+.pm-actions .pm-icon{ flex: none; width: 44px; min-height: 44px; padding: 0; }
+.pm-actions .pm-icon svg{ flex: none; }
+
+/* on/off switch (square, like the rest of the design) */
+.pm-switch{ position: relative; flex: none; width: 50px; height: 28px; padding: 0; border: 1px solid var(--line-strong); background: var(--bg); cursor: pointer; transition: background-color .25s, border-color .25s; }
+.pm-switch i{ position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: var(--ink-3); transition: transform .3s var(--ease-out), background-color .25s; }
+.pm-switch.on{ background: var(--btn-tan); border-color: var(--btn-tan); }
+.pm-switch.on i{ transform: translateX(22px); background: #fff; }
+.pm-switch:disabled{ opacity: .5; cursor: wait; }
+.pm-switch:focus-visible{ outline: 3px solid var(--brand-300); outline-offset: 2px; }
+
+/* dialog */
+.pm-overlay{ position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 20px; background: rgba(25,22,23,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: pmIn .25s ease both; }
+@keyframes pmIn{ from{ opacity: 0; } to{ opacity: 1; } }
+.pm-dialog{ width: min(680px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg, 0 30px 80px rgba(25,22,23,.35)); animation: pmUp .35s var(--ease-out) both; }
+@keyframes pmUp{ from{ opacity: 0; transform: translateY(18px); } to{ opacity: 1; transform: none; } }
+.pm-dhead{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 26px 6px; }
+.pm-dhead h2{ margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 2rem; }
+.pm-x{ display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.pm-x:hover{ background: var(--ink); color: #fff; }
+.pm-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; padding: 14px 26px 6px; }
+.pm-field{ display: grid; align-content: start; gap: 6px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); min-width: 0; }
+.pm-field .control{ text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 1rem; color: var(--ink); }
+.pm-field small{ font-size: .8rem; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--ink-3); }
+.pm-field input:disabled{ background: var(--bg); color: var(--ink-3); cursor: not-allowed; }
+.pm-affix{ position: relative; }
+.pm-affix .control{ padding-right: 40px; }
+.pm-affix i{ position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 700; color: var(--tan-deep); }
+.pm-seg{ display: grid; grid-template-columns: 1fr 1fr; }
+.pm-seg button{ height: 48px; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 500 .92rem var(--font-cond); letter-spacing: .1em; white-space: nowrap; text-transform: uppercase; cursor: pointer; transition: background-color .2s, color .2s; }
+.pm-seg button + button{ border-left: 0; }
+.pm-seg button.on{ background: var(--ink); border-color: var(--ink); color: #fff; }
+.pm-check{ grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.pm-check input{ width: 20px; height: 20px; accent-color: var(--btn-tan); }
+.pm-preview{ display: flex; align-items: flex-start; gap: 10px; margin: 8px 26px 0; padding: 14px 16px; background: var(--brand-50); border: 1px solid var(--brand-100); color: var(--ink); font-size: .95rem; line-height: 1.5; }
+.pm-preview svg{ flex: none; margin-top: 2px; color: var(--tan-deep); }
+.pm-error{ margin: 12px 26px 0; padding: 12px 14px; background: var(--danger-bg); color: var(--danger); font-weight: 600; font-size: .92rem; }
+.pm-foot{ display: flex; justify-content: flex-end; gap: 10px; padding: 20px 26px 24px; }
+
+@media (max-width: 860px){
+  .pm-card{ grid-template-columns: 1fr; }
+  .pm-stub{ grid-template-columns: 1fr auto; align-items: center; border-right: 0; border-bottom: 2px dashed var(--line-strong); }
+  .pm-actions{ padding: 0 22px 18px; }
+}
+@media (max-width: 600px){
+  .pm-grid{ grid-template-columns: 1fr; padding-left: 18px; padding-right: 18px; }
+  .pm-dhead{ padding: 18px 18px 4px; }
+  .pm-preview, .pm-error{ margin-left: 18px; margin-right: 18px; }
+  .pm-foot{ padding: 16px 18px 20px; }
+  .pm-foot .btn{ flex: 1; }
+  .pm-overlay{ padding: 0; align-items: end; }
+  .pm-dialog{ max-height: 94dvh; }
+}
+@media (prefers-reduced-motion: reduce){ .pm-overlay, .pm-dialog{ animation: none; } }
+
+/* the Rooms page hides its header button on phones (the tab bar has "Add room"); here the button is the only way to add a code */
+.promos-page .page-head .btn{ display: inline-flex; }
+@media (max-width: 600px){
+  .promos-page .page-head{ flex-wrap: wrap; }
+  .promos-page .page-head .btn{ min-height: 44px; padding: 0 16px; }
+}
+
+@media (max-width: 860px){
+  .pm-code{ font-size: 1.2rem; letter-spacing: .1em; overflow-wrap: normal; }
+  .pm-off{ font-size: 1.7rem; white-space: nowrap; }
+}

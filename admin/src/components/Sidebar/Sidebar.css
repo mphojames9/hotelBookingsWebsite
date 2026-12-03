@@ -152,3 +152,8 @@
     }
     .sidebar-option svg{ width: 20px; height: 20px; }
 }
+
+/* seven tabs on a phone: slightly smaller labels so none of them collide */
+@media (max-width: 430px){
+    .sidebar-option{ font-size: .64rem; }
+}

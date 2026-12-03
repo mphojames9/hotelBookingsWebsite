@@ -10,6 +10,7 @@ import reviewRouter from "./routes/reviewRoutes.js";
 import roomRouter from "./routes/roomRoutes.js";
 import bookingRouter from "./routes/bookingRoutes.js";
 import contactRouter from "./routes/contactRoutes.js";
+import promoRouter from "./routes/promoRoutes.js";
 import imageModel from "./models/imageModel.js";
 
 // app config
@@ -48,6 +49,8 @@ app.use("/api/room",roomRouter)
 app.use("/api/booking",bookingRouter)
 // website contact form + newsletter (read in the admin panel)
 app.use("/api/contact",contactRouter)
+// promo codes: guests check them at checkout, the admin manages them
+app.use("/api/promo",promoRouter)
 
 app.get("/",(req,res)=>{
     res.send("API Working")

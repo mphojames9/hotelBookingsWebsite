@@ -7,6 +7,7 @@ import { connectDB } from './config/db.js'
 import { LOCATIONS } from './config/locations.js'
 import roomModel from './models/roomModel.js'
 import imageModel from './models/imageModel.js'
+import promoModel from './models/promoModel.js'
 
 // [key, name, type, description, price per night, sleeps, rooms available, amenities, number of photos]
 // Photos are seed/images/<key>-1.jpg, <key>-2.jpg ...
@@ -27,6 +28,16 @@ const ROOMS = [
 ]
 
 await connectDB()
+
+// sample promo codes (only when there are none yet); edit or delete them in the admin under "Promo codes"
+if (await promoModel.countDocuments() === 0) {
+  await promoModel.create([
+    { code:'WELCOME10', description:'10% off your first stay', type:'percent', value:10 },
+    { code:'LONGSTAY15', description:'15% off stays of 7 nights or more', type:'percent', value:15, minNights:7 },
+    { code:'SAVE200', description:'R200 off bookings of R2 000 or more', type:'amount', value:200, minAmount:2000 },
+  ])
+  console.log('Added 3 sample promo codes: WELCOME10, LONGSTAY15, SAVE200')
+}
 if (process.argv.includes('--reset')) {
   const old = await roomModel.find({}, 'images image')
   const files = new Set(old.flatMap(r => [...(r.images || []), r.image].filter(Boolean)))

@@ -83,3 +83,5 @@
 }
 
 .summary-dates{margin:0 0 12px;font-weight:600}
+
+.summary-lines .summary-promo{ color: var(--success); font-weight: 600; }

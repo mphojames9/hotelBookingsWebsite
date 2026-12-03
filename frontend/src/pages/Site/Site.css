@@ -72,3 +72,9 @@
 .st-spa-gallery img{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
 .st-spa-gallery button:hover img{ transform: scale(1.05); }
 @media (max-width: 960px){ .st-spa{ grid-template-columns: 1fr; gap: 32px; } }
+
+/* promo pointer on the Offers page */
+.st-promo{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 32px; border: 1px dashed var(--tan); background: #faf7f1; }
+.st-promo h3{ margin: 0 0 4px; font: 500 26px var(--font-display); }
+.st-promo p{ margin: 0; font: 400 19px/1.5 var(--ed-serif); color: #3d3733; }
+@media (max-width: 560px){ .st-promo{ padding: 22px 18px; } .st-promo .ed-btn{ width: 100%; } }

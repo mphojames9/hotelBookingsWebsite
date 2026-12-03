@@ -9,7 +9,7 @@ import { CartIcon, CloseIcon, MinusIcon, PlusIcon } from '../../components/Icons
 
 const Cart = ({setShowLogin}) => {
 
-  const { cartItems, food_list, addToCart, removeFromCart, clearFromCart, roomsLeft, getTotalCartAmount, guestCapacity, stay, nights, url, token, ready } = useContext(StoreContext)
+  const { cartItems, food_list, addToCart, removeFromCart, clearFromCart, roomsLeft, getTotalCartAmount, getPayableTotal, guestCapacity, stay, nights, url, token, ready } = useContext(StoreContext)
 
   const navigate = useNavigate();
 
@@ -90,7 +90,7 @@ const Cart = ({setShowLogin}) => {
       <div className="cart-bar">
         <div>
           <small>Total for {nights} {nights === 1 ? 'night' : 'nights'}</small>
-          <strong>{formatPrice(subtotal)}</strong>
+          <strong>{formatPrice(getPayableTotal())}</strong>
         </div>
         <button type="button" className="btn btn-primary" onClick={checkout}>
           {token ? 'Book' : 'Sign in'}

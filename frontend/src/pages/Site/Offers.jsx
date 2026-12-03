@@ -25,6 +25,16 @@ const Offers = () => {
         </div>
       </section>
 
+      <section className="ed-sec tight">
+        <div className="st-promo">
+          <div>
+            <h3>Have a promo code?</h3>
+            <p>Add it on the Your stay page and the discount is shown before you pay.</p>
+          </div>
+          <Link className="ed-btn" to="/cart">Apply a promo code</Link>
+        </div>
+      </section>
+
       <section className="ed-sec">
         <SectionHead eyebrow="Tailored for you" title="Stays made to measure" text="Tell us a little about your trip and the hotel team will send you a personal offer within a working day." />
         <div className="ed-grid">

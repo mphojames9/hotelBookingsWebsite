@@ -96,6 +96,7 @@ export const FAQ_CATEGORIES = ['Booking & payment', 'Your stay', 'Facilities', '
 export const FAQS = [
   { cat: 'Booking & payment', q: 'How do I book a room?', a: 'Choose your dates and number of guests, pick one or more rooms and continue to the guest details page. You pay by card on a secure Stripe page and your booking is confirmed the moment the payment clears.' },
   { cat: 'Booking & payment', q: 'Can I cancel my booking?', a: 'Yes. You can cancel online from the My bookings page up to 48 hours before check-in. After that, please contact the hotel and we will do our best to help.' },
+  { cat: 'Booking & payment', q: 'How do I use a promo code?', a: 'Choose your rooms, then type your code into the Promo code box on the Your stay page (you can also add it on the guest details page). The discount is shown before you pay. Some codes have conditions, such as a minimum number of nights, and one code can be used per booking.' },
   { cat: 'Booking & payment', q: 'Are there any booking fees?', a: 'No. The price you see, per night and for the whole stay, is the price you pay when you book directly with us.' },
   { cat: 'Booking & payment', q: 'How long can I stay?', a: 'Online bookings are for up to 30 nights. For longer stays, send us an enquiry and we will put together a long-stay rate.' },
   { cat: 'Booking & payment', q: 'Which payment methods do you accept?', a: 'Visa and Mastercard credit and debit cards, processed securely by Stripe. We never see or store your card details.' },

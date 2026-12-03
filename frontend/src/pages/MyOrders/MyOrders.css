@@ -146,3 +146,5 @@
     .order-amount{ text-align: right; }
     .status{ grid-column: 1 / -1; order: 4; justify-self: start; margin-top: 4px; }
 }
+
+.order-promo{ grid-column: 1 / -1; font-size: .88rem; font-weight: 600; color: var(--success); }
