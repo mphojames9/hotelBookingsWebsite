@@ -5,6 +5,7 @@ import Login from './components/Login/Login';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Dashboard from './pages/Dashboard/Dashboard';
 import Bookings from './pages/Bookings/Bookings';
+import Calendar from './pages/Calendar/Calendar';
 import Reviews from './pages/Reviews/Reviews';
 import Messages from './pages/Messages/Messages';
 import Promos from './pages/Promos/Promos';
@@ -62,6 +63,8 @@ const App = () => {
               <Route path='/rooms' element={<List/>}/>
               <Route path='/edit/:id' element={<Edit/>}/>
               <Route path='/bookings' element={<Bookings/>}/>
+              {/* the Bookings tab stays highlighted: the sidebar matches on the /bookings prefix */}
+              <Route path='/bookings/calendar' element={<Calendar/>}/>
               {/* old shop links keep working */}
               <Route path='/list' element={<Navigate to='/rooms' replace/>}/>
               <Route path='/orders' element={<Navigate to='/bookings' replace/>}/>

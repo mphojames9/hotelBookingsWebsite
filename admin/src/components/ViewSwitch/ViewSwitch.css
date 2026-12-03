@@ -1,0 +1,35 @@
+/* two-option switch: used for List | Calendar (links) and Month | By room (buttons) */
+.view-switch{
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+.view-switch a,
+.view-switch button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 0;
+    color: var(--ink-2);
+    font-size: .92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .25s, color .25s, box-shadow .25s;
+}
+.view-switch a.active,
+.view-switch button[aria-selected="true"]{
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+}
+@media (hover:hover){
+    .view-switch a:not(.active):hover,
+    .view-switch button[aria-selected="false"]:hover{ color: var(--ink); }
+}

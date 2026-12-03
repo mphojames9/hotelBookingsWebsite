@@ -7,6 +7,7 @@ import {
   ArrowRightIcon, BedIcon, CalendarIcon, CheckIcon, ChevronDownIcon, MailIcon, MapPinIcon, MoonIcon, PhoneIcon, UsersIcon,
 } from '../../components/Icons';
 import { formatDate, formatRand, formatStayDate } from '../../utils/format';
+import ViewSwitch from '../../components/ViewSwitch/ViewSwitch';
 
 // bookings keep the "order-*" class names of the stylesheet they grew from
 const STATUSES = ["Confirmed", "Checked in", "Checked out", "Cancelled"];
@@ -74,6 +75,7 @@ const Bookings = () => {
           <h1>Bookings</h1>
           <p>{loading ? "Loading bookings..." : `${bookings.length} paid ${bookings.length === 1 ? "booking" : "bookings"}`}</p>
         </div>
+        <ViewSwitch />
       </div>
 
       {(loading || bookings.length > 0) &&
