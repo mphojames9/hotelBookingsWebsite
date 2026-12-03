@@ -10,6 +10,12 @@ import {
 
 const emptyForm = { name:"", email:"", password:"", confirmPassword:"", inviteCode:"" };
 
+// TESTING ONLY: shows the admin login on the sign-in screen.
+// These must match ADMIN_EMAIL / ADMIN_PASSWORD in the backend .env.
+// Hide the box with VITE_SHOW_TEST_LOGIN=false in admin/.env, or delete it before going live.
+const TEST_LOGIN = { email:"admin@example.com", password:"Qasw432e9uy." };
+const SHOW_TEST_LOGIN = import.meta.env.VITE_SHOW_TEST_LOGIN !== "false";
+
 // Floating-label input with a leading icon
 const Field = ({ icon:Icon, label, action, ...input }) => (
   <div className='field'>
@@ -81,6 +87,11 @@ const Login = ({setToken}) => {
     } finally {
       setLoading(false);
     }
+  }
+
+  const fillTestLogin = () => {
+    setData(prev=>({...prev,email:TEST_LOGIN.email,password:TEST_LOGIN.password}));
+    setShowPassword(true);
   }
 
   const passwordType = showPassword ? "text" : "password";
@@ -164,6 +175,20 @@ const Login = ({setToken}) => {
               </Reveal>
             }
           </div>
+
+          {SHOW_TEST_LOGIN && !isRegister &&
+            <div className='test-creds' role='note' aria-label='Test login details'>
+              <div className='test-creds-head'>
+                <KeyIcon size={16}/>
+                <span>Test login</span>
+                <button type='button' className='test-creds-fill' onClick={fillTestLogin}>Fill in</button>
+              </div>
+              <dl>
+                <div><dt>Email</dt><dd>{TEST_LOGIN.email}</dd></div>
+                <div><dt>Password</dt><dd>{TEST_LOGIN.password}</dd></div>
+              </dl>
+            </div>
+          }
 
           <button type='submit' className='btn btn-primary auth-submit' disabled={loading}>
             {loading && <span className='spinner' aria-hidden='true'/>}

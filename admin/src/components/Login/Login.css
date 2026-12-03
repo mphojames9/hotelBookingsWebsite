@@ -279,6 +279,64 @@
     color: var(--ink-2);
 }
 
+/* testing-only box that shows the admin login */
+.test-creds{
+    padding: 12px 14px;
+    border: 1px dashed var(--brand-500);
+    background: var(--brand-50);
+    animation: fadeIn .4s ease both;
+}
+.test-creds-head{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand-700);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.test-creds-fill{
+    margin-left: auto;
+    min-height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--brand-500);
+    background: #fff;
+    color: var(--brand-700);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: background-color .2s, color .2s;
+}
+@media (hover:hover){
+    .test-creds-fill:hover{ background: var(--brand-600); color: #fff; }
+}
+.test-creds dl{
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+}
+.test-creds dl > div{
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+.test-creds dt{
+    flex: 0 0 4.5rem;
+    color: var(--ink-3);
+    font-size: .85rem;
+}
+.test-creds dd{
+    min-width: 0;
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .95rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
 .auth-submit{
     width: 100%;
     min-height: 54px;
